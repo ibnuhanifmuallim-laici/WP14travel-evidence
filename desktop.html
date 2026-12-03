@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#b72b58"><link rel="stylesheet" href="/css/app.css"><title>Sesi Upload — WP1.4</title></head>
+<body><main class="shell narrow">
+  <header class="brand"><div class="brand-mark">WP</div><div><strong>WP1.4 Travel Evidence</strong><small>Sesi komputer · HRMIS</small></div></header>
+  <section class="card session-card">
+    <div class="section-head"><div><span class="eyebrow">PAIR PHONE</span><h1>Imbas QR menggunakan telefon</h1></div><span id="session-status" class="pill pending">Memuatkan sesi</span></div>
+    <p class="muted">Buka kamera telefon dan imbas QR ini. Upload screenshot Google Maps daripada telefon. Jangan kongsi QR ini dengan orang lain.</p>
+    <div class="qr-frame"><div id="qrcode"></div><div id="qr-fallback" class="muted small" hidden></div></div>
+    <div class="session-code"><span class="muted small">Session ID</span><code id="sid-label">—</code></div>
+    <div class="stats"><div><strong id="asset-count">0</strong><span>Screenshot diterima</span></div><div><strong id="trip-count">0</strong><span>Perjalanan</span></div><div><strong id="expiry-count">45 min</strong><span>Had sesi</span></div></div>
+  </section>
+  <section class="card"><div class="section-head"><h2>Status upload</h2><button id="refresh" class="btn small secondary">Refresh</button></div><div id="trip-list" class="trip-list"><p class="muted">Menunggu upload daripada telefon…</p></div></section>
+  <section class="card notice"><strong>Selepas upload</strong><p>Kembali ke HRMIS. Dalam WP1.4 Studio tekan <b>Semak Upload</b>, kemudian <b>Import Data Perjalanan</b>. Sesi dan screenshot akan kekal sementara sehingga compile atau tamat tempoh.</p></section>
+  <footer class="site-footer"><a href="/">Laman utama</a> · Jangan tutup sesi sehingga data diimport dan PDF selesai dijana.</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script><script type="module" src="/js/desktop.js"></script></body></html>

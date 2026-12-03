@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#b72b58"><link rel="stylesheet" href="/css/app.css"><title>Compile Lampiran — WP1.4</title></head>
+<body><main class="shell narrow">
+  <header class="brand"><div class="brand-mark">WP</div><div><strong>WP1.4 Travel Evidence</strong><small>PDF Compiler</small></div></header>
+  <section class="card"><div class="section-head"><div><span class="eyebrow">PDF COMPILER</span><h1>Lampiran bukti perjalanan</h1></div><span id="compile-status" class="pill pending">Memuatkan</span></div><p class="muted">PDF dijana dalam browser komputer menggunakan screenshot asal dan caption terkini daripada Butiran Tuntutan HRMIS.</p>
+    <div id="compile-summary" class="stats"></div>
+    <div id="compile-errors" class="error-list"></div>
+    <div class="button-row"><button id="generate-pdf" class="btn primary" disabled>Jana PDF</button><button id="download-pdf" class="btn secondary" disabled>Download PDF</button><button id="print-pdf" class="btn secondary" disabled>Print</button></div>
+    <div id="pdf-preview" class="pdf-preview"><p class="muted">Preview PDF akan muncul di sini selepas dijana.</p></div>
+  </section>
+  <section class="card notice"><strong>Selepas selesai</strong><p>Muat turun PDF terlebih dahulu. Kemudian tekan Padam Sesi untuk memadam screenshot sementara daripada Netlify Blobs.</p><button id="delete-session" class="btn danger">Padam sesi dan screenshot sementara</button><p id="delete-message" class="status-message"></p></section>
+  <footer class="site-footer"><a href="/">Laman utama</a> · Setiap screenshot menggunakan satu halaman A4 portrait.</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script><script type="module" src="/js/compile.js"></script></body></html>

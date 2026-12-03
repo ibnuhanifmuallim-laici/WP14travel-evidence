@@ -8,7 +8,7 @@ Mobile-first companion for WP1.4 Studio. A phone uploads Google Maps screenshots
 2. In Netlify choose **Add new project → Import an existing project**, connect the repository, and deploy.
 3. Build command: `npm run build`. Publish directory: `public`. Functions directory: `netlify/functions` (already configured in `netlify.toml`).
 4. After deployment, open `https://YOUR-SITE.netlify.app/api/health`. It should return `ok: true`.
-5. Use the generated `*.netlify.app` domain in WP1.4 Studio's Lampiran tab.
+5. Production domain for this deployment: `https://tntlampiran.netlify.app`. WP1.4 Studio v1.4.21 is configured to use this domain automatically; no manual URL entry is required.
 
 You can also run locally with `npm install` then `npm run dev` (requires Netlify CLI login for deployed Blobs; local Blobs are sandboxed).
 
@@ -49,3 +49,10 @@ You can also run locally with `npm install` then `npm run dev` (requires Netlify
 3. This app is a first integration build. Validate with actual Google Maps screenshots and HRMIS rows before using real claims.
 4. Netlify Blobs is key-value storage, not a relational database. The session upload flow writes sequentially from the phone UI to avoid concurrent session metadata updates.
 5. Do not upload screenshots containing unrelated sensitive information. Close the session after successful PDF download.
+
+
+## Version 1.0.1 — browser module loading fix
+
+- `desktop.js`, `upload.js`, and `compile.js` use ES module imports from `common.js`; their HTML script tags now declare `type="module"`.
+- The service-worker cache name is bumped to `wp14-travel-shell-v1.0.1` so browsers can replace the earlier cached shell.
+- The production deployment domain is `https://tntlampiran.netlify.app`.
