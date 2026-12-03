@@ -56,3 +56,11 @@ You can also run locally with `npm install` then `npm run dev` (requires Netlify
 - `desktop.js`, `upload.js`, and `compile.js` use ES module imports from `common.js`; their HTML script tags now declare `type="module"`.
 - The service-worker cache name is bumped to `wp14-travel-shell-v1.0.1` so browsers can replace the earlier cached shell.
 - The production deployment domain is `https://tntlampiran.netlify.app`.
+
+
+## Version 1.0.2 — separate phone upload token
+
+- The desktop QR page now requires and uses the dedicated `uploadToken`.
+- The desktop bearer token is no longer reused as the phone upload token.
+- A clear message is shown if the extension opens the page without the phone token.
+- The service-worker cache is bumped to `wp14-travel-shell-v1.0.2`.
