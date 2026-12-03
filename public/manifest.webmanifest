@@ -1,0 +1,9 @@
+{
+  "name": "WP1.4 Travel Evidence",
+  "short_name": "Travel Evidence",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff8fa",
+  "theme_color": "#b72b58",
+  "icons": []
+}
