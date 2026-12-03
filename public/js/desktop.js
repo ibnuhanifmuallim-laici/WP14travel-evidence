@@ -1,5 +1,5 @@
 import { readHash, api, setPill, escapeHtml } from "./common.js";
-const { sid, token } = readHash();
+const { sid, token, uploadToken } = readHash();
 const $ = id => document.getElementById(id);
 const statusEl = $("session-status");
 let timer = null;
@@ -23,10 +23,14 @@ async function refresh() {
     if (mins <= 0) { setPill(statusEl,"Sesi tamat","error"); clearInterval(timer); }
   } catch (err) { setPill(statusEl,"Sesi tamat / ralat","error"); $("trip-list").innerHTML=`<p class='status-message error'>${escapeHtml(err.message)}</p>`; clearInterval(timer); }
 }
-if (sid && token) {
-  uploadUrl = `${location.origin}/upload.html#sid=${encodeURIComponent(sid)}&token=${encodeURIComponent(token)}`;
+if (sid && token && uploadToken) {
+  uploadUrl = `${location.origin}/upload.html#sid=${encodeURIComponent(sid)}&token=${encodeURIComponent(uploadToken)}`;
   if (window.QRCode) new QRCode($("qrcode"), { text:uploadUrl, width:220, height:220, correctLevel:QRCode.CorrectLevel.M });
   else { $("qr-fallback").hidden=false; $("qr-fallback").textContent=uploadUrl; }
+} else if (sid && token) {
+  setPill(statusEl,"Token telefon tiada","error");
+  $("qr-fallback").hidden=false;
+  $("qr-fallback").textContent="Token upload telefon tiada. Kembali ke WP1.4 Studio dan sediakan sesi QR baharu selepas mengemas kini extension.";
 }
 $("refresh").addEventListener("click", refresh);
 refresh(); timer = setInterval(()=>{ if (!document.hidden) refresh(); }, 8000);
