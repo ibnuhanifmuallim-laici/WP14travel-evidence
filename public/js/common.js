@@ -1,7 +1,7 @@
 export function readHash() {
   const raw = location.hash.replace(/^#/, "");
   const params = new URLSearchParams(raw);
-  return { sid: params.get("sid") || "", token: params.get("token") || "" };
+  return { sid: params.get("sid") || "", token: params.get("token") || "", uploadToken: params.get("uploadToken") || "" };
 }
 export async function api(path, options = {}) {
   const response = await fetch(path, { cache:"no-store", ...options });

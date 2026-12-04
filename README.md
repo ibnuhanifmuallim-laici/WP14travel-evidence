@@ -64,3 +64,10 @@ You can also run locally with `npm install` then `npm run dev` (requires Netlify
 - The desktop bearer token is no longer reused as the phone upload token.
 - A clear message is shown if the extension opens the page without the phone token.
 - The service-worker cache is bumped to `wp14-travel-shell-v1.0.2`.
+
+
+## Version 1.0.3 — upload token parsing fix
+
+- `readHash()` now returns `uploadToken` from the desktop page URL fragment.
+- This completes the v1.0.2 flow: the extension passes the dedicated phone upload token to `desktop.html`, and `desktop.js` passes it to the phone QR URL.
+- The service worker cache is bumped to `wp14-travel-shell-v1.0.3`, calls `skipWaiting()` and `clients.claim()`, and removes older shell caches after activation.
